@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard for Farmers</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-cloud-sun"></i> Farmer's Weather Dashboard</h1>
+            <p>Real-time weather insights for better farming decisions</p>
+        </header>
+
+        <!-- Top controls row -->
+        <div class="top-row">
+            <!-- Location & Unit Selector -->
+            <div class="controls">
+                <div class="location-input">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="locationInput" placeholder="Enter city name (e.g., Bengaluru)" value="Bengaluru">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="unit-toggle">
+                    <button id="celsiusBtn" class="active"><i class="fas fa-thermometer-half"></i> °C</button>
+                    <button id="fahrenheitBtn"><i class="fas fa-thermometer-full"></i> °F</button>
+                </div>
+            </div>
+
+            <!-- Overall Risk Badge -->
+            <div class="risk-summary" id="riskSummary">
+                <span class="risk-label">Overall risk:</span>
+                <span class="risk-badge risk-low" id="riskBadge">Safe</span>
+            </div>
+        </div>
+
+        <!-- Current Weather + Water Advice + Sun info -->
+        <section class="current-section">
+            <div class="current-weather">
+                <div class="weather-card">
+                    <div class="location-info">
+                        <h2 id="currentCity">-</h2>
+                        <p id="currentDateTime">-</p>
+                    </div>
+                    <div class="weather-main">
+                        <img id="currentWeatherIcon" src="sunny.png" alt="Weather Icon">
+                        <div class="temp-main">
+                            <span id="currentTemp">--</span>
+                            <span id="tempUnit">°C</span>
+                        </div>
+                        <p id="currentDescription">-</p>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Humidity</span>
+                            <span id="humidity">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <span>Wind</span>
+                            <span id="windSpeed">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <span>Pressure</span>
+                            <span id="pressure">-- hPa</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Visibility</span>
+                            <span id="visibility">-- km</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side: water advice + sun info -->
+            <div class="support-panels">
+                <div class="info-card water-card">
+                    <h3><i class="fas fa-water"></i> Water Advice Today</h3>
+                    <p id="waterAdviceMain">-</p>
+                    <p id="waterAdviceDetail" class="small-text">-</p>
+                    <div class="water-sensitivity">
+                        <span>Crop water sensitivity:</span>
+                        <select id="waterSensitivity">
+                            <option value="low">Low (millets, pulses)</option>
+                            <option value="medium" selected>Medium (wheat, maize)</option>
+                            <option value="high">High (paddy, vegetables)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="info-card sun-card">
+                    <h3><i class="fas fa-sun"></i> Sun & Day Length</h3>
+                    <div class="sun-row">
+                        <div>
+                            <span class="sun-label">Sunrise</span>
+                            <span id="sunriseTime">--:--</span>
+                        </div>
+                        <div>
+                            <span class="sun-label">Sunset</span>
+                            <span id="sunsetTime">--:--</span>
+                        </div>
+                    </div>
+                    <div class="daylength">
+                        <span class="sun-label">Day length</span>
+                        <span id="dayLength">-- h</span>
+                        <small id="dayTypeTag" class="sun-tag">-</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop planner + Notes -->
+        <section class="planner-notes">
+            <!-- Crop Planner -->
+            <div class="planner-card">
+                <h3><i class="fas fa-seedling"></i> Crop Planner</h3>
+                <div class="planner-fields">
+                    <div class="field-group">
+                        <label for="cropSelect">Crop</label>
+                        <select id="cropSelect">
+                            <option value="rice">Rice</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="maize">Maize</option>
+                            <option value="pulses">Pulses (chickpea, pigeonpea)</option>
+                            <option value="millets">Millets (ragi, jowar)</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruit crops</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="soilSelect">Soil type</label>
+                        <select id="soilSelect">
+                            <option value="red">Red soil</option>
+                            <option value="black">Black / clayey soil</option>
+                            <option value="sandy">Sandy soil</option>
+                            <option value="loam">Loam</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="plannerSeason">Season</label>
+                        <select id="plannerSeason">
+                            <option value="kharif">Kharif (monsoon)</option>
+                            <option value="rabi">Rabi (winter)</option>
+                            <option value="summer">Summer</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="plannerBtn" class="primary-btn">
+                    <i class="fas fa-calculator"></i> Check sowing window
+                </button>
+                <div class="planner-result">
+                    <div class="planner-status" id="plannerStatus">-</div>
+                    <p id="plannerMessage">Select crop and soil type, then click "Check sowing window".</p>
+                    <ul id="plannerBullets"></ul>
+                </div>
+            </div>
+
+            <!-- Notes area -->
+            <div class="notes-card">
+                <h3><i class="fas fa-book"></i> Field Notes (Offline)</h3>
+                <textarea id="noteInput" rows="4" placeholder="Example: Sowed ragi in field 1 today..."></textarea>
+                <button id="saveNoteBtn" class="secondary-btn">
+                    <i class="fas fa-save"></i> Save note
+                </button>
+                <ul id="notesList" class="notes-list"></ul>
+            </div>
+        </section>
+
+        <!-- Hourly Forecast -->
+        <section class="hourly-forecast">
+            <h3><i class="fas fa-clock"></i> Next 24 Hours</h3>
+            <div class="hourly-scroll" id="hourlyForecast">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- 7-Day Chart -->
+        <section class="weekly-chart">
+            <h3><i class="fas fa-chart-line"></i> 7-Day Temperature Trend</h3>
+            <div class="chart-container">
+                <canvas id="tempChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Farmer Alerts & Pest/Disease -->
+        <section class="farmer-alerts">
+            <h3><i class="fas fa-exclamation-triangle"></i> Farming Tips & Risks</h3>
+            <div id="farmingTips">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Loading & Error -->
+        <div id="loading" class="loading hidden">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading weather data...</p>
+        </div>
+        <div id="error" class="error hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <p id="errorMsg">Unable to fetch weather data</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
